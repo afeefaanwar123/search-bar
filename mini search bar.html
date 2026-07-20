@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINI SEARCH BAR PROJECT</title>
+<style>
+    li {
+  padding: 8px;
+  margin: 5px;
+  list-style: none;
+  background: #f2f2f2;
+  border-radius: 5px;
+}
+li:hover {
+  background: lightblue;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+   
+    <div class="search-container">
+  
+    <input type="search" id="input">
+   
+  
+</div>
+
+    <ol id="list">
+
+     </ol>
+    
+    <script>
+         let names = [
+  "Ali",
+  "Ahmed",
+  "Sara",
+  "Ayesha",
+  "Bilal",
+  "Usman",
+  "Hassan",
+  "Hussain",
+  "Fatima",
+  "Zainab",
+  "Maryam",
+  "Abdullah",
+  "Hamza",
+  "Saad",
+  "Talha",
+  "Ibrahim",
+  "Yasir",
+  "Zeeshan",
+  "Imran",
+  "Nida"
+];
+
+
+        // let uservalue=document.getElementById("input");
+      
+        // const list=document.getElementById("list");
+    
+//  uservalue.addEventListener("input", ()=>{
+//     const value= uservalue.value;
+  
+
+//                const searchnames=names.filter(name=>name.toLocaleLowerCase().includes(value.toLocaleLowerCase()))
+//                let result=searchnames.map(name=>
+//                 `<li style="color:red">${name}</li>`
+
+//                ).join("");
+
+
+//   if(searchnames.length === 0){
+//         list.innerHTML= `<li style="color:red;">No results found</li>`
+
+//     }
+//     else{
+// list.innerHTML=result;
+//     }
+
+//             //    console.log(searchnames);
+
+   
+//         })
+        
+     
+
+
+// for (let name of names) {
+//     let li = document.createElement("li");
+//     li.textContent = name;
+//     // list.appendChild(li);/
+// }
+       
+
+
+
+
+ let uservalue=document.getElementById("input");
+      
+         const list=document.getElementById("list");
+
+uservalue.addEventListener("input", () => {
+    const value = uservalue.value.toLowerCase();
+
+    const searchnames = names.filter(name =>
+        name.toLowerCase().includes(value)
+    );
+
+    let result = searchnames.map(name => {
+        let highlighted = name.replace(
+            new RegExp(value, "gi"),
+            match => `<span style="background:yellow;">${match}</span>`
+        );
+
+        return `<li>${highlighted}</li>`;
+    }).join("");
+
+    if (searchnames.length === 0) {
+        list.innerHTML = `<li style="color:red;">No results found</li>`;
+    } else {
+        list.innerHTML = result;
+    }
+});
+
+    </script>
+</body>
+</html>
